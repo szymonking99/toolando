@@ -14,13 +14,13 @@
   },
   "premiumUpsell": {
     "title": "Unlock AI tools with Premium",
-    "description": "Text, summaries, images, translation and chat — one subscription, with a clear price up front.",
+    "description": "Premium is for AI only. File converters, PDF tools and background removal stay free.",
     "point1": "All AI tools without limits",
-    "point2": "Faster queue when traffic is high",
+    "point2": "Faster AI queue when traffic is high",
     "point3": "You help keep the site running",
     "cta": "Go Premium",
     "compare": "See plans",
-    "trialHint": "Sign in for a free preview — then upgrade anytime."
+    "trialHint": "Sign in for a free AI preview — then upgrade anytime."
   },
   "privacyBadge": {
     "title": "Privacy first",
@@ -32,21 +32,21 @@
     "start": "Browse tools",
     "learnMore": "How Toolando works",
     "step1": {
-      "title": "Convert, calculate, open — all in one place",
-      "body": "287+ tools for files, calculators, developer utilities and AI — pick a tool or search with Ctrl+K."
+      "title": "Drop a file or describe the job",
+      "body": "Start with Open a file, or type what you need — shrink a PDF, HEIC to JPG, strip EXIF."
     },
     "step2": {
       "title": "Privacy when it matters",
-      "body": "Many utilities run in your browser. Server conversions delete files after the job finishes."
+      "body": "Many utilities run in your browser. Server conversions delete files after the job finishes. Free uploads are capped at 4 MB."
     },
     "step3": {
-      "title": "AI tools with Premium",
-      "body": "Try converters for free. AI features use a simple monthly plan — see pricing before you hit a paywall."
+      "title": "AI is optional Premium",
+      "body": "Converters and PDF tools stay free. Premium is only for AI writing, images, translation and chat."
     }
   },
   "exitIntent": {
-    "title": "Before you go…",
-    "body": "Need a different converter? Search 287+ tools or tell us what to build next.",
+    "title": "Looking for a specific tool?",
+    "body": "Search the catalog or tell us what is missing — converters stay free.",
     "browse": "Browse tools",
     "request": "Request a tool",
     "close": "Close"
@@ -80,7 +80,7 @@
       "offline": "Works offline (PWA utilities)",
       "ai": "AI tools in the same place",
       "free": "Free core converters",
-      "limits": "No arbitrary daily upload caps on basics"
+      "limits": "Honest 4 MB free upload ceiling — large photos shrink in-browser"
     }
   },
   "premiumPage": {
@@ -153,12 +153,12 @@
     "badge": "Drop a file. Toolando knows what you can do.",
     "titleA": "What do you want",
     "titleHighlight": "to do?",
-    "subtitle": "Conversions, PDF, video and privacy — no account, no clutter. Drop a file or say what you need done.",
+    "subtitle": "Open a file or describe the job. Converters stay free — no account required.",
     "browse": "Browse tools",
     "learnMore": "Learn more",
-    "convertCta": "Drop a file",
+    "convertCta": "Open a file",
     "askLabel": "What do you want to do?",
-    "askHint": "Write a normal sentence — e.g. “shrink an iPhone photo”, “PDF too big for email”…"
+    "askHint": "e.g. “shrink an iPhone photo”, “PDF too big for email”…"
   },
   "search": {
     "placeholder": "Describe what you need — e.g. shrink an iPhone photo…",
@@ -363,9 +363,9 @@
   },
   "why": {
     "title": "Why Toolando.tech?",
-    "subtitle": "Converters and guides with no hidden limits. Files do not stay on the server.",
+    "subtitle": "Honest limits, no fake progress bars. Files do not stay on the server.",
     "speedTitle": "Files are not stored",
-    "speedDesc": "Server conversions last as long as the job. Then the file is deleted. Calculators run in your browser.",
+    "speedDesc": "Server jobs run, then the file is deleted. Calculators stay in your browser. Free uploads are capped at 4 MB so the site stays free to host — large photos shrink locally first.",
     "simpleTitle": "When not to convert",
     "simpleDesc": "MP3 will not restore quality. A scanned PDF will not magically become Word. That is in the guides, not a slogan.",
     "toolsTitle": "Descriptions from real tests",
@@ -469,6 +469,8 @@
     "supportedFormat": "Supported format",
     "supported": "Supported",
     "maxSize": "max. 4 MB",
+    "maxSizeHint": "server tools max. {limit}; large photos shrink in your browser first",
+    "tooLargeNext": "Try first:",
     "removeFile": "Remove file",
     "convertDone": "Conversion complete",
     "downloadNamed": "Download",
@@ -506,7 +508,7 @@
   },
   "cookieConsent": {
     "title": "Cookies",
-    "description": "Toolando.tech uses cookies necessary for the site to work and — with your consent — analytics cookies (Google Analytics) and advertising cookies (Google AdSense). You can accept all cookies or limit yourself to essential ones.",
+    "description": "Necessary cookies keep the site working. Optional analytics and ads stay off until you accept them.",
     "acceptAll": "Accept all",
     "necessaryOnly": "Essential only",
     "privacyLink": "Privacy policy"
@@ -589,10 +591,10 @@
   },
   "paywall": {
     "unlockTitle": "Unlock \"{tool}\" with Premium",
-    "description": "Unlock all Toolando.tech AI tools — text and image generation, translation, summaries and the assistant — in one subscription.",
+    "description": "Premium unlocks AI writing, image generation, translation, summaries and the assistant. File converters, PDF tools and background removal stay free.",
     "feature1": "Unlimited access to all AI tools",
     "feature2": "Text generator, image generator and translator",
-    "feature3": "Faster queue when traffic is high",
+    "feature3": "Faster AI queue when traffic is high",
     "goPremium": "Upgrade to Premium",
     "redirecting": "Redirecting…",
     "signInToBuy": "Sign in to buy Premium",
@@ -632,8 +634,8 @@
     "manageGenericError": "An error occurred.",
     "goPremiumTitle": "Go Premium",
     "feature1": "Unlimited access to AI tools",
-    "feature2": "Background removal, image and text generation",
-    "feature3": "Faster queue when traffic is high",
+    "feature2": "Text, image generation, translation and summaries",
+    "feature3": "Faster AI queue when traffic is high",
     "buyPremium": "Buy Premium",
     "buyRedirecting": "Redirecting…",
     "refreshHint": "Paid but Premium still inactive? Refresh your status:",
@@ -717,7 +719,7 @@
       "howFreeTerm": "Free tools",
       "howFreeDesc": "available to everyone, without an account. These are the everyday, most-used features that I want to keep open to all.",
       "howPremiumTerm": "Premium tools",
-      "howPremiumDesc": "more advanced features or higher limits that help maintain and grow the project. Premium revenue goes straight to servers, development, and new tools.",
+      "howPremiumDesc": "AI tools (text, images, translation, summaries, chat). File converters stay free. Premium revenue goes to servers and development.",
       "howOutro": "Regardless of the variant, I stick to the same rule: uploaded files are used solely to perform the conversion and are not stored by me.",
       "outsideTitle": "What I do beyond Toolando",
       "outsideP1": "I provide IT services — helping individuals and companies with everyday hardware and software problems.",
@@ -792,7 +794,7 @@
       "tiersFreeTerm": "Free",
       "tiersFreeDesc": "available to everyone, without an account. Perfect for everyday, quick tasks.",
       "tiersPremiumTerm": "Premium",
-      "tiersPremiumDesc": "more advanced features and higher limits or larger files. Premium supports server maintenance and the development of new tools."
+      "tiersPremiumDesc": "AI writing, images, translation, summaries and chat. File converters stay free with a clear 4 MB upload ceiling."
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -801,11 +803,11 @@
       "items": [
         {
           "q": "Are Toolando's tools free?",
-          "a": "Most tools are fully free and available without creating an account. Some more advanced features and higher limits are available in the premium variant, which supports maintaining and developing the service."
+          "a": "File converters, PDF tools and background removal are free without an account (4 MB upload ceiling). Premium unlocks AI writing, images, translation, summaries and chat."
         },
         {
           "q": "How do free tools differ from premium?",
-          "a": "Free tools cover everyday, most common tasks and are open to everyone. Premium offers more advanced features and larger files or limits. The file security principle is the same in both variants."
+          "a": "Free tools cover everyday file jobs. Premium is for AI only — it does not raise the free file upload ceiling. Privacy rules are the same in both plans."
         },
         {
           "q": "Are my files safe?",
@@ -1083,6 +1085,9 @@
     "cta": "Open toolkit",
     "eyebrow": "Toolando for professionals",
     "open": "Open",
+    "tryPrimary": "Start here",
+    "tryHere": "Open the tool and start right away.",
+    "moreTools": "More tools in this toolkit",
     "items": {
       "fotograf": {
         "title": "Photographers",
@@ -1174,6 +1179,9 @@
   "problemIntents": {
     "eyebrow": "Solve a file problem",
     "open": "Open",
+    "tryPrimary": "Solve it here",
+    "tryHere": "Open the tool and start right away.",
+    "moreTools": "Related tools",
     "items": {
       "nie-otwiera-sie": {
         "title": "File won’t open",

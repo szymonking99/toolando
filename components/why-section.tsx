@@ -44,7 +44,7 @@ export function WhySection() {
           {reasons.map((reason) => (
             <div
               key={reason.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-md"
+              className="rounded-2xl border border-border bg-card/70 p-8 text-center shadow-sm backdrop-blur-md"
             >
               <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/25">
                 <reason.icon className="size-7" aria-hidden="true" />

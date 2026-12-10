@@ -66,9 +66,16 @@ export async function compressImage(
       ext = "gif"
       contentType = "image/gif"
       break
+    case "heic":
+    case "heif":
+      // HEIC → JPEG keeps photos under the free upload ceiling after compress.
+      out = await image.jpeg({ quality: q, mozjpeg: true }).toBuffer()
+      ext = "jpg"
+      contentType = "image/jpeg"
+      break
     default:
       throw new ConversionError(
-        "Nieobsługiwany format obrazu. Użyj JPG, PNG, WebP, AVIF, TIFF lub GIF.",
+        "Nieobsługiwany format obrazu. Użyj JPG, PNG, WebP, AVIF, TIFF, GIF lub HEIC.",
       )
   }
 
@@ -137,7 +144,32 @@ export async function removeImageBackground(
   }
 
   const { generateText } = await import("ai")
-  const type = mimeType && mimeType.startsWith("image/") ? mimeType : "image/png"
+  // Normalize HEIC/AVIF/etc. to PNG so the gateway model always gets a
+  // broadly supported raster input.
+  const sharp = (await import("sharp")).default
+  let mediaType = mimeType && mimeType.startsWith("image/") ? mimeType : "image/png"
+  let payload = input
+  try {
+    const meta = await sharp(input, { failOn: "none" }).metadata()
+    const fmt = String(meta.format || "")
+    if (
+      fmt === "heic" ||
+      fmt === "heif" ||
+      fmt === "tiff" ||
+      fmt === "avif" ||
+      !mediaType.startsWith("image/") ||
+      mediaType === "image/heic" ||
+      mediaType === "image/heif"
+    ) {
+      payload = await sharp(input, { failOn: "none" })
+        .rotate()
+        .png()
+        .toBuffer()
+      mediaType = "image/png"
+    }
+  } catch {
+    /* send original bytes if decode fails */
+  }
 
   let files: Array<{ mediaType: string; uint8Array: Uint8Array }>
   try {
@@ -157,8 +189,8 @@ export async function removeImageBackground(
             },
             {
               type: "file",
-              mediaType: type,
-              data: new Uint8Array(input),
+              mediaType,
+              data: new Uint8Array(payload),
             },
           ],
         },
@@ -180,7 +212,6 @@ export async function removeImageBackground(
   }
 
   // Normalize to a proper PNG with an alpha channel via sharp.
-  const sharp = (await import("sharp")).default
   const buffer = await sharp(Buffer.from(files[0].uint8Array))
     .png()
     .ensureAlpha()

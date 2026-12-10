@@ -2,8 +2,10 @@
 
 import {
   MAX_UPLOAD_BYTES,
-  uploadTooLargeMessage,
+  isOverUploadLimit,
+  uploadTooLargePayload,
 } from "@/lib/upload-limit";
+import { prepareFilesForUpload } from "@/lib/client-image-prep";
 
 export type ProcessOptions = {
   file: File;
@@ -15,8 +17,8 @@ export type ProcessOptions = {
   onUploadProgress?: (percentage: number) => void;
 };
 
-function tooLarge(): Response {
-  return new Response(JSON.stringify({ error: uploadTooLargeMessage() }), {
+function tooLargeResponse(): Response {
+  return new Response(JSON.stringify(uploadTooLargePayload()), {
     status: 413,
     headers: { "Content-Type": "application/json" },
   });
@@ -24,8 +26,7 @@ function tooLarge(): Response {
 
 /**
  * Sends a file to a processing endpoint as multipart form data.
- * Files above {@link MAX_UPLOAD_BYTES} are rejected in the browser so they
- * never reach Vercel Blob or a Function.
+ * Oversized raster images are shrunk in the browser first when possible.
  */
 export async function uploadAndProcess({
   file,
@@ -33,17 +34,23 @@ export async function uploadAndProcess({
   id,
   fields,
 }: ProcessOptions): Promise<Response> {
-  if (file.size > MAX_UPLOAD_BYTES) return tooLarge();
+  let payload = file;
+  if (isOverUploadLimit(file.size)) {
+    const prepared = await prepareFilesForUpload([file]);
+    payload = prepared.files[0] ?? file;
+    if (isOverUploadLimit(payload.size)) return tooLargeResponse();
+  }
 
   const body = new FormData();
-  body.append("file", file);
+  body.append("file", payload);
   for (const [k, v] of Object.entries(fields ?? {})) body.append(k, v);
   return fetch(`${endpoint}?id=${id}`, { method: "POST", body });
 }
 
 /**
  * Sends several files (merge-style tools) in one multipart POST.
- * The combined size has the same ceiling as a single file.
+ * Images over the ceiling are prepared locally; combined size still
+ * must fit {@link MAX_UPLOAD_BYTES}.
  */
 export async function uploadManyAndProcess({
   files,
@@ -57,11 +64,12 @@ export async function uploadManyAndProcess({
   fields?: Record<string, string>;
   onUploadProgress?: (percentage: number) => void;
 }): Promise<Response> {
-  const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
-  if (totalBytes > MAX_UPLOAD_BYTES) return tooLarge();
+  const prepared = await prepareFilesForUpload(files);
+  const totalBytes = prepared.files.reduce((sum, f) => sum + f.size, 0);
+  if (totalBytes > MAX_UPLOAD_BYTES) return tooLargeResponse();
 
   const body = new FormData();
-  for (const f of files) body.append("file", f);
+  for (const f of prepared.files) body.append("file", f);
   for (const [k, v] of Object.entries(fields ?? {})) body.append(k, v);
   return fetch(`${endpoint}?id=${id}`, { method: "POST", body });
 }

@@ -42,7 +42,7 @@ import {
 } from "@/lib/office-workflows"
 import { redactPdf, fillPdfForm } from "@/lib/office-privacy"
 import { parseTimeToSeconds } from "@/lib/ffmpeg-utils"
-import { MAX_UPLOAD_BYTES, uploadTooLargeMessage } from "@/lib/upload-limit"
+import { MAX_UPLOAD_BYTES, uploadTooLargePayload } from "@/lib/upload-limit"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
         return json({ error: "Jeden z plików jest pusty." }, 400)
       }
       if (file.buffer.length > MAX_UPLOAD_BYTES) {
-        return json({ error: uploadTooLargeMessage() }, 413)
+        return json(uploadTooLargePayload(), 413)
       }
     }
 
