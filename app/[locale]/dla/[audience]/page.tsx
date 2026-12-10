@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, Wrench } from "lucide-react"
 import { SiteNavbar } from "@/components/site-navbar"
 import { SiteFooter } from "@/components/site-footer"
+import { EmbeddedToolPanel } from "@/components/embedded-tool-panel"
 import { getDictionary } from "@/lib/i18n/dictionaries"
 import { localeHref } from "@/lib/i18n/href"
 import {
@@ -80,12 +81,26 @@ export default async function AudiencePage({
           {copy?.intro ?? copy?.desc}
         </p>
 
-        <ul className="mt-10 space-y-3">
+        {tools[0] ? (
+          <EmbeddedToolPanel
+            toolId={tools[0].id}
+            title={
+              dict.audiences?.tryPrimary
+                ? `${dict.audiences.tryPrimary}: ${tools[0].title}`
+                : tools[0].title
+            }
+          />
+        ) : null}
+
+        <h2 className="mt-12 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          {dict.audiences?.moreTools ?? "More tools in this toolkit"}
+        </h2>
+        <ul className="mt-4 space-y-3">
           {tools.map((tool) => (
             <li key={tool.id}>
               <Link
                 href={localeHref(locale, tool.href)}
-                className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-primary/40 hover:bg-white/[0.06]"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card/70 px-4 py-3 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/60"
               >
                 <span className="flex items-center gap-3">
                   <span className="flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary">

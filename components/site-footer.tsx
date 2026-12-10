@@ -34,7 +34,7 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t border-white/10 px-4 py-12">
+    <footer className="border-t border-border px-4 py-12">
       <AdSlot
         placement="footer"
         slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_FOOTER}

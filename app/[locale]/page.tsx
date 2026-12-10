@@ -1,5 +1,6 @@
 import { SiteNavbar } from "@/components/site-navbar"
 import { HeroSection } from "@/components/hero-section"
+import { RecentToolsSection } from "@/components/recent-tools-section"
 import { PopularNowSection } from "@/components/popular-now-section"
 import { UniversalOpenerSection } from "@/components/universal-opener-section"
 import { AiToolsSection } from "@/components/ai-tools-section"
@@ -26,6 +27,7 @@ export default async function Page({
       <ExitIntentModal />
       <main>
         <HeroSection />
+        <RecentToolsSection />
         <UniversalOpenerSection />
         <PopularNowSection />
         <WhySection />

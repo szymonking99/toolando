@@ -17,8 +17,10 @@ export function CookieConsent() {
 
   useEffect(() => {
     const stored = getStoredConsent()
+    let delay: number | undefined
     if (!stored) {
-      setVisible(true)
+      // Soften first paint: don’t compete with hero + onboarding.
+      delay = window.setTimeout(() => setVisible(true), 1_800)
     } else {
       syncGoogleConsent(stored)
     }
@@ -27,7 +29,10 @@ export function CookieConsent() {
       setVisible(true)
     }
     window.addEventListener(COOKIE_PREFERENCES_EVENT, onReopen)
-    return () => window.removeEventListener(COOKIE_PREFERENCES_EVENT, onReopen)
+    return () => {
+      window.removeEventListener(COOKIE_PREFERENCES_EVENT, onReopen)
+      if (delay) window.clearTimeout(delay)
+    }
   }, [])
 
   function choose(level: ConsentLevel) {
@@ -44,7 +49,7 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-label={c.title}
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-white/10 bg-background/95 p-4 backdrop-blur-xl"
+      className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-background/95 p-4 backdrop-blur-xl"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
@@ -63,7 +68,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => choose("necessary")}
-            className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-white/[0.06]"
+            className="rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
             {c.necessaryOnly}
           </button>

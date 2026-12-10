@@ -1,16 +1,19 @@
 "use client"
 
 import { useRef, useState } from "react"
+import Link from "next/link"
 import { Upload, Loader2, CheckCircle2, AlertCircle, Download, X } from "lucide-react"
 import type { ToolConfig } from "@/lib/tools"
 import { uploadAndProcess } from "@/lib/client-upload"
+import { MAX_UPLOAD_LABEL } from "@/lib/upload-limit"
 import { useI18n } from "@/components/i18n-provider"
 import { useFakeProgress } from "@/hooks/use-fake-progress"
 import { NextStepsPanel } from "@/components/next-steps-panel"
 import { recordToolVisit } from "@/lib/client-preferences"
 import JSZip from "jszip"
 
-type Status = "idle" | "uploading" | "converting" | "done" | "error"
+type Status = "idle" | "converting" | "done" | "error"
+type SizeSuggestion = { id: string; href: string }
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
@@ -19,12 +22,12 @@ function formatBytes(bytes: number) {
 }
 
 export function ToolConverter({ tool }: { tool: ToolConfig }) {
-  const { t } = useI18n()
+  const { t, href } = useI18n()
   const inputRef = useRef<HTMLInputElement>(null)
   const [files, setFiles] = useState<File[]>([])
   const [status, setStatus] = useState<Status>("idle")
   const [error, setError] = useState<string | null>(null)
-  const [progress, setProgress] = useState(0)
+  const [sizeHints, setSizeHints] = useState<SizeSuggestion[]>([])
   const [batchIndex, setBatchIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [result, setResult] = useState<{ url: string; name: string } | null>(
@@ -37,7 +40,7 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
     setFiles([])
     setStatus("idle")
     setError(null)
-    setProgress(0)
+    setSizeHints([])
     setBatchIndex(0)
     if (result) URL.revokeObjectURL(result.url)
     setResult(null)
@@ -48,6 +51,7 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
     if (!list || list.length === 0) return
     const arr = Array.from(list)
     setError(null)
+    setSizeHints([])
     setStatus("idle")
     setFiles(arr)
     if (result) {
@@ -56,27 +60,31 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
     }
   }
 
-  const LARGE = 4 * 1024 * 1024
-
   async function convertOne(file: File): Promise<{ blob: Blob; name: string }> {
     const res = await uploadAndProcess({
       file,
       endpoint: "/api/convert",
       id: tool.id,
-      onUploadProgress: (pct) => {
-        setProgress(pct)
-        if (pct >= 100) setStatus("converting")
-      },
     })
     if (!res.ok) {
       let message = t.tool.convertFailed
+      let hints: SizeSuggestion[] = []
       try {
         const data = await res.json()
         if (data?.error) message = data.error
+        if (Array.isArray(data?.suggestions)) {
+          hints = data.suggestions.filter(
+            (s: SizeSuggestion) => s?.id && s?.href,
+          )
+        }
       } catch {
         /* keep */
       }
-      throw new Error(message)
+      const err = new Error(message) as Error & {
+        suggestions?: SizeSuggestion[]
+      }
+      err.suggestions = hints
+      throw err
     }
     const blob = await res.blob()
     const disposition = res.headers.get("Content-Disposition") ?? ""
@@ -90,28 +98,25 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
   async function convert() {
     if (files.length === 0) return
     setError(null)
-
-    const firstLarge = files[0]!.size > LARGE
-    if (firstLarge) {
-      setStatus("uploading")
-      setProgress(0)
-    } else {
-      setStatus("converting")
-    }
+    setSizeHints([])
+    setStatus("converting")
 
     try {
       if (files.length === 1) {
         const { blob, name } = await convertOne(files[0]!)
         setResult({ url: URL.createObjectURL(blob), name })
         setStatus("done")
-        recordToolVisit(tool.id, `${tool.from.toUpperCase()} → ${tool.to.toUpperCase()}`)
+        recordToolVisit(
+          tool.id,
+          `${tool.from.toUpperCase()} → ${tool.to.toUpperCase()}`,
+        )
         return
       }
 
       const zip = new JSZip()
       for (let i = 0; i < files.length; i++) {
         setBatchIndex(i + 1)
-        setStatus(files[i]!.size > LARGE ? "uploading" : "converting")
+        setStatus("converting")
         const { blob, name } = await convertOne(files[i]!)
         zip.file(name, blob)
       }
@@ -119,9 +124,19 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
       const zipName = `${tool.from}-to-${tool.to}-batch.zip`
       setResult({ url: URL.createObjectURL(zipBlob), name: zipName })
       setStatus("done")
-      recordToolVisit(tool.id, `${tool.from.toUpperCase()} → ${tool.to.toUpperCase()} (batch)`)
+      recordToolVisit(
+        tool.id,
+        `${tool.from.toUpperCase()} → ${tool.to.toUpperCase()} (batch)`,
+      )
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.tool.connectionError)
+      const message =
+        err instanceof Error ? err.message : t.tool.connectionError
+      const hints =
+        err && typeof err === "object" && "suggestions" in err
+          ? ((err as { suggestions?: SizeSuggestion[] }).suggestions ?? [])
+          : []
+      setError(message)
+      setSizeHints(hints)
       setStatus("error")
     }
   }
@@ -178,10 +193,13 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
           {t.tool.dropClick}
         </span>
         <span className="text-xs text-muted-foreground">
-          {t.tool.supportedFormat}: {tool.from.toUpperCase()} • {t.tool.maxSize}
+          {t.tool.supportedFormat}: {tool.from.toUpperCase()} •{" "}
+          {t.tool.maxSizeHint?.replace("{limit}", MAX_UPLOAD_LABEL) ??
+            t.tool.maxSize}
         </span>
         <span className="text-xs text-primary/90">
-          {t.tool.batchHint ?? "You can select multiple files — results download as a ZIP."}
+          {t.tool.batchHint ??
+            "You can select multiple files — results download as a ZIP."}
         </span>
       </label>
 
@@ -203,7 +221,9 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
             </button>
           </div>
           {files.length === 1 ? (
-            <p className="text-xs text-muted-foreground">{formatBytes(files[0]!.size)}</p>
+            <p className="text-xs text-muted-foreground">
+              {formatBytes(files[0]!.size)}
+            </p>
           ) : (
             <ul className="max-h-40 space-y-1 overflow-auto text-xs text-muted-foreground">
               {files.map((f) => (
@@ -219,7 +239,25 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
       {error && (
         <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
-          <span className="leading-relaxed">{error}</span>
+          <div className="min-w-0 space-y-2">
+            <p className="leading-relaxed">{error}</p>
+            {sizeHints.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {t.tool.tooLargeNext ?? "Try first:"}{" "}
+                {sizeHints.map((s, i) => (
+                  <span key={s.id}>
+                    {i > 0 ? " · " : null}
+                    <Link
+                      href={href(s.href)}
+                      className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      {s.id}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -255,23 +293,6 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
         </div>
       ) : (
         <div className="space-y-3">
-          {status === "uploading" && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>
-                  {t.tool.uploadingFile}
-                  {batch ? ` (${batchIndex}/${files.length})` : ""}
-                </span>
-                <span>{progress}%</span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-            </div>
-          )}
           {status === "converting" && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -292,17 +313,10 @@ export function ToolConverter({ tool }: { tool: ToolConfig }) {
           <button
             type="button"
             onClick={convert}
-            disabled={
-              files.length === 0 || status === "converting" || status === "uploading"
-            }
+            disabled={files.length === 0 || status === "converting"}
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
-            {status === "uploading" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t.tool.uploading} {progress}%
-              </>
-            ) : status === "converting" ? (
+            {status === "converting" ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
                 {t.tool.converting}

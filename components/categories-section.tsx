@@ -48,7 +48,7 @@ export function CategoriesSection() {
               <Link
                 key={category.slug}
                 href={href(`/category/${category.slug}`)}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-accent/40 hover:bg-white/[0.06]"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card/70 p-6 shadow-sm backdrop-blur-md transition-all hover:border-accent/40 hover:bg-muted/60"
               >
                 <div
                   aria-hidden="true"
@@ -58,7 +58,7 @@ export function CategoriesSection() {
                   <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/25 transition-colors group-hover:bg-accent/20">
                   <Icon className="size-6 text-white/90" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                     {count}
                   </span>
                 </div>

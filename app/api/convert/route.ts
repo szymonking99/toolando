@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { getTool, normalizeFormat } from "@/lib/tools";
 import { convertFile, ConversionError } from "@/lib/convert";
 import { readIntake } from "@/lib/upload-intake";
-import { MAX_UPLOAD_BYTES, uploadTooLargeMessage } from "@/lib/upload-limit";
+import { MAX_UPLOAD_BYTES, uploadTooLargePayload } from "@/lib/upload-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (file.buffer.length > MAX_UPLOAD_BYTES) {
-      return json({ error: uploadTooLargeMessage() }, 413);
+      return json(uploadTooLargePayload(), 413);
     }
 
     // Light extension check so users get a friendly message early.

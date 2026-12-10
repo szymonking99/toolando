@@ -14,13 +14,13 @@
   },
   "premiumUpsell": {
     "title": "Odblokuj AI w Premium",
-    "description": "Tekst, streszczenia, obrazy, tłumaczenia i czat — jedna subskrypcja, cena jasna od razu.",
+    "description": "Premium dotyczy tylko AI. Konwertery, PDF i usuwanie tła zostają darmowe.",
     "point1": "Wszystkie narzędzia AI bez limitów",
-    "point2": "Szybsza kolejka w godzinach szczytu",
+    "point2": "Szybsza kolejka AI w godzinach szczytu",
     "point3": "Wspierasz rozwój serwisu",
     "cta": "Wybierz Premium",
     "compare": "Zobacz plany",
-    "trialHint": "Zaloguj się, żeby zobaczyć podgląd — Premium włączysz, kiedy zechcesz."
+    "trialHint": "Zaloguj się na darmowy podgląd AI — Premium włączysz, kiedy zechcesz."
   },
   "privacyBadge": {
     "title": "Prywatność na pierwszym miejscu",
@@ -32,21 +32,21 @@
     "start": "Zobacz narzędzia",
     "learnMore": "Jak działa Toolando",
     "step1": {
-      "title": "Konwertuj, licz i otwieraj — w jednym miejscu",
-      "body": "Setki narzędzi do plików, kalkulatory, narzędzia dla programistów i AI. Wybierz z listy albo szukaj Ctrl+K."
+      "title": "Wrzuć plik albo opisz zadanie",
+      "body": "Zacznij od „Otwórz plik” albo wpisz, czego potrzebujesz — zmniejszyć PDF, HEIC na JPG, usunąć EXIF."
     },
     "step2": {
       "title": "Prywatność tam, gdzie ma znaczenie",
-      "body": "Wiele narzędzi działa w przeglądarce. Przy konwersji na serwerze plik znika zaraz po zakończeniu."
+      "body": "Wiele narzędzi działa w przeglądarce. Na serwerze plik znika po zadaniu. Darmowy upload: maks. 4 MB."
     },
     "step3": {
-      "title": "AI w Premium",
-      "body": "Konwertery są darmowe. AI to prosta subskrypcja miesięczna — cenę zobaczysz zanim zapłacisz."
+      "title": "AI to opcjonalne Premium",
+      "body": "Konwertery i PDF zostają darmowe. Premium dotyczy tylko AI: tekst, obrazy, tłumaczenia i czat."
     }
   },
   "exitIntent": {
-    "title": "Zanim wyjdziesz…",
-    "body": "Szukasz innego narzędzia? Przejrzyj katalog albo zaproponuj coś nowego.",
+    "title": "Szukasz konkretnego narzędzia?",
+    "body": "Przejrzyj katalog albo napisz, czego brakuje — konwertery zostają darmowe.",
     "browse": "Zobacz narzędzia",
     "request": "Zaproponuj narzędzie",
     "close": "Zamknij"
@@ -80,7 +80,7 @@
       "offline": "Działa offline (PWA, utility)",
       "ai": "Narzędzia AI w tym samym miejscu",
       "free": "Darmowe podstawowe konwertery",
-      "limits": "Bez sztucznych limitów uploadu na podstawy"
+      "limits": "Uczciwy limit 4 MB — duże zdjęcia zmniejszamy w przeglądarce"
     }
   },
   "premiumPage": {
@@ -153,10 +153,10 @@
     "badge": "Wrzuć plik. Toolando wie, co z nim zrobić.",
     "titleA": "Co chcesz",
     "titleHighlight": "zrobić?",
-    "subtitle": "Konwertuj, kompresuj i chroń pliki — bez konta i bez zostawiania śladów. Wrzuć plik albo napisz, czego potrzebujesz.",
+    "subtitle": "Otwórz plik albo opisz zadanie. Konwertery są darmowe — bez konta.",
     "browse": "Zobacz narzędzia",
     "learnMore": "Dowiedz się więcej",
-    "convertCta": "Wrzuć plik",
+    "convertCta": "Otwórz plik",
     "askLabel": "Opisz, co chcesz zrobić",
     "askHint": "Np. „zmniejszyć zdjęcie z iPhone’a” albo „PDF za duży do maila”."
   },
@@ -363,9 +363,9 @@
   },
   "why": {
     "title": "Dlaczego Toolando?",
-    "subtitle": "Narzędzia bez ukrytych limitów. Plików nie trzymamy na serwerze dłużej, niż trzeba.",
+    "subtitle": "Uczciwe limity, bez fałszywych pasków postępu. Plików nie trzymamy dłużej, niż trzeba.",
     "speedTitle": "Plików nie przechowujemy",
-    "speedDesc": "Konwersja na serwerze trwa tyle, ile samo zadanie. Potem plik znika. Kalkulatory liczą u Ciebie w przeglądarce.",
+    "speedDesc": "Zadanie na serwerze, potem plik znika. Kalkulatory liczą w przeglądarce. Darmowy upload: 4 MB — większe zdjęcia zmniejszamy lokalnie przed wysyłką.",
     "simpleTitle": "Kiedy lepiej nie konwertować",
     "simpleDesc": "Z MP3 nie wrócisz do studyjnej jakości. Skan PDF nie stanie się magicznie Wordem. Mówimy o tym w poradnikach — nie w sloganie.",
     "toolsTitle": "Opisy z realnych testów",
@@ -469,6 +469,8 @@
     "supportedFormat": "Obsługiwany format",
     "supported": "Obsługiwane",
     "maxSize": "maks. 4 MB",
+    "maxSizeHint": "narzędzia serwerowe maks. {limit}; duże zdjęcia zmniejszamy w przeglądarce",
+    "tooLargeNext": "Spróbuj najpierw:",
     "removeFile": "Usuń plik",
     "convertDone": "Konwersja zakończona",
     "downloadNamed": "Pobierz",
@@ -506,7 +508,7 @@
   },
   "cookieConsent": {
     "title": "Pliki cookies",
-    "description": "Używamy niezbędnych cookies, żeby strona działała. Analityczne (Google Analytics) i reklamowe (Google AdSense) włączamy tylko za Twoją zgodą. Możesz zaakceptować wszystkie albo zostać przy niezbędnych.",
+    "description": "Niezbędne cookies utrzymują stronę. Analityka i reklamy zostają wyłączone, dopóki ich nie zaakceptujesz.",
     "acceptAll": "Akceptuję wszystkie",
     "necessaryOnly": "Tylko niezbędne",
     "privacyLink": "Polityka prywatności"
@@ -589,10 +591,10 @@
   },
   "paywall": {
     "unlockTitle": "Odblokuj „{tool}” w Premium",
-    "description": "Odblokuj wszystkie narzędzia AI Toolando.tech — generowanie tekstów i obrazów, tłumaczenia, podsumowania i asystenta — w jednym abonamencie.",
+    "description": "Premium odblokowuje AI: tekst, obrazy, tłumaczenia, streszczenia i asystenta. Konwertery, PDF i usuwanie tła zostają darmowe.",
     "feature1": "Nieograniczony dostęp do wszystkich narzędzi AI",
     "feature2": "Generator tekstu, obrazów i tłumacz",
-    "feature3": "Szybsza kolejka, kiedy jest ruch",
+    "feature3": "Szybsza kolejka AI, kiedy jest ruch",
     "goPremium": "Przejdź na Premium",
     "redirecting": "Przekierowywanie…",
     "signInToBuy": "Zaloguj się, aby kupić Premium",
@@ -632,8 +634,8 @@
     "manageGenericError": "Wystąpił błąd.",
     "goPremiumTitle": "Przejdź na Premium",
     "feature1": "Nieograniczony dostęp do narzędzi AI",
-    "feature2": "Usuwanie tła, generowanie obrazów i tekstów",
-    "feature3": "Szybsza kolejka, kiedy jest ruch",
+    "feature2": "Tekst, generowanie obrazów, tłumaczenia i streszczenia",
+    "feature3": "Szybsza kolejka AI, kiedy jest ruch",
     "buyPremium": "Kup Premium",
     "buyRedirecting": "Przekierowywanie…",
     "refreshHint": "Zapłaciłeś, a Premium wciąż nieaktywne? Odśwież status:",
@@ -717,7 +719,7 @@
       "howFreeTerm": "Narzędzia darmowe",
       "howFreeDesc": "dostępne dla każdego, bez zakładania konta. To codzienne, najczęściej używane funkcje, które chcę utrzymać otwarte dla wszystkich.",
       "howPremiumTerm": "Narzędzia premium",
-      "howPremiumDesc": "bardziej zaawansowane funkcje lub większe limity, które pomagają utrzymać i rozwijać projekt. Środki z premium idą wprost na serwery, rozwój i nowe narzędzia.",
+      "howPremiumDesc": "narzędzia AI (tekst, obrazy, tłumaczenia, streszczenia, czat). Konwertery plików zostają darmowe. Środki z Premium idą na serwery i rozwój.",
       "howOutro": "Niezależnie od wariantu stawiam na tę samą zasadę: przesyłane pliki służą wyłącznie do wykonania konwersji i nie są przeze mnie przechowywane.",
       "outsideTitle": "Co robię poza Toolando",
       "outsideP1": "Zajmuję się usługami informatycznymi — pomagam osobom prywatnym i firmom w codziennych problemach ze sprzętem i oprogramowaniem.",
@@ -792,7 +794,7 @@
       "tiersFreeTerm": "Darmowe",
       "tiersFreeDesc": "dostępne dla wszystkich, bez konta. Idealne do codziennych, szybkich zadań.",
       "tiersPremiumTerm": "Premium",
-      "tiersPremiumDesc": "bardziej zaawansowane funkcje oraz większe limity lub pliki. Premium wspiera utrzymanie serwerów i rozwój kolejnych narzędzi."
+      "tiersPremiumDesc": "AI: tekst, obrazy, tłumaczenia, streszczenia i czat. Konwertery plików zostają darmowe z jasnym limitem 4 MB."
     },
     "faq": {
       "eyebrow": "Pytania i odpowiedzi",
@@ -801,11 +803,11 @@
       "items": [
         {
           "q": "Czy narzędzia Toolando są darmowe?",
-          "a": "Większość narzędzi jest w pełni darmowa i dostępna bez zakładania konta. Część bardziej zaawansowanych funkcji oraz większe limity dostępne są w wariancie premium, który wspiera utrzymanie i rozwój serwisu."
+          "a": "Konwertery, PDF i usuwanie tła są darmowe bez konta (limit uploadu 4 MB). Premium odblokowuje AI: tekst, obrazy, tłumaczenia, streszczenia i czat."
         },
         {
           "q": "Czym różnią się narzędzia darmowe od premium?",
-          "a": "Narzędzia darmowe pokrywają codzienne, najczęstsze zadania i są otwarte dla każdego. Premium oferuje bardziej zaawansowane funkcje oraz większe pliki lub limity. Zasada bezpieczeństwa plików jest w obu wariantach taka sama."
+          "a": "Darmowe narzędzia pokrywają codzienne prace na plikach. Premium dotyczy tylko AI — nie podnosi limitu uploadu. Zasady prywatności plików są takie same."
         },
         {
           "q": "Czy moje pliki są bezpieczne?",
@@ -1083,6 +1085,9 @@
     "cta": "Otwórz zestaw",
     "eyebrow": "Toolando dla profesjonalistów",
     "open": "Otwórz",
+    "tryPrimary": "Zacznij tutaj",
+    "tryHere": "Otwórz narzędzie i zacznij od razu.",
+    "moreTools": "Więcej narzędzi w zestawie",
     "items": {
       "fotograf": {
         "title": "Fotografowie",
@@ -1174,6 +1179,9 @@
   "problemIntents": {
     "eyebrow": "Rozwiąż problem z plikiem",
     "open": "Otwórz",
+    "tryPrimary": "Rozwiąż to tutaj",
+    "tryHere": "Otwórz narzędzie i zacznij od razu.",
+    "moreTools": "Powiązane narzędzia",
     "items": {
       "nie-otwiera-sie": {
         "title": "Plik się nie otwiera",

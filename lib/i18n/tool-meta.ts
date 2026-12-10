@@ -332,7 +332,7 @@ const specialMaps: Record<string, SpecialMap> = {
       description:
         "Zmniejsz rozmiar zdjęć JPG, PNG, WebP lub AVIF bez widocznej utraty jakości. Dostosuj poziom kompresji suwakiem.",
       actionLabel: "Kompresuj obraz",
-      acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF",
+      acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF, HEIC",
     },
     "laczenie-pdf": {
       category: "Dokumenty",
@@ -346,9 +346,9 @@ const specialMaps: Record<string, SpecialMap> = {
       category: "Obrazy",
       name: "Usuwanie tła ze zdjęcia",
       description:
-        "Automatycznie wytnij tło ze zdjęcia jednym kliknięciem dzięki sztucznej inteligencji. Wynik zapisywany jest jako PNG z przezroczystością.",
+        "Automatycznie wytnij tło ze zdjęcia jednym kliknięciem dzięki sztucznej inteligencji. Wynik zapisywany jest jako PNG z przezroczystością. Działa też z HEIC.",
       actionLabel: "Usuń tło",
-      acceptLabel: "JPG, PNG, WebP",
+      acceptLabel: "JPG, PNG, WebP, HEIC, AVIF, TIFF",
     },
     "podzial-pdf": {
       category: "Dokumenty",
@@ -597,9 +597,9 @@ const specialMaps: Record<string, SpecialMap> = {
       category: "Images",
       name: "Image compressor",
       description:
-        "Reduce the size of JPG, PNG, WebP or AVIF photos with no visible quality loss. Adjust the compression level with a slider.",
+        "Reduce the size of JPG, PNG, WebP, AVIF or HEIC photos with no visible quality loss. Adjust the compression level with a slider.",
       actionLabel: "Compress image",
-      acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF",
+      acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF, HEIC",
     },
     "laczenie-pdf": {
       category: "Documents",
@@ -613,9 +613,9 @@ const specialMaps: Record<string, SpecialMap> = {
       category: "Images",
       name: "Remove image background",
       description:
-        "Automatically cut out the background from a photo in one click with AI. The result is saved as a PNG with transparency.",
+        "Automatically cut out the background from a photo in one click with AI. Works with HEIC too. The result is saved as a PNG with transparency.",
       actionLabel: "Remove background",
-      acceptLabel: "JPG, PNG, WebP",
+      acceptLabel: "JPG, PNG, WebP, HEIC, AVIF, TIFF",
     },
     "podzial-pdf": {
       category: "Documents",

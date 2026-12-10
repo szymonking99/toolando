@@ -13,7 +13,9 @@ import {
   Mail,
 } from "lucide-react"
 import type { SpecialToolConfig } from "@/lib/special-tools"
+import Link from "next/link"
 import { uploadManyAndProcess } from "@/lib/client-upload"
+import { MAX_UPLOAD_LABEL } from "@/lib/upload-limit"
 import { useI18n } from "@/components/i18n-provider"
 import { getSpecialMeta } from "@/lib/i18n/tool-meta"
 import { useFakeProgress } from "@/hooks/use-fake-progress"
@@ -31,7 +33,9 @@ import {
   getLastOperation,
 } from "@/lib/client-preferences"
 
-type Status = "idle" | "uploading" | "working" | "done" | "error"
+type Status = "idle" | "working" | "done" | "error"
+
+type SizeSuggestion = { id: string; href: string }
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
@@ -40,11 +44,12 @@ function formatBytes(bytes: number) {
 }
 
 export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
-  const { t, locale } = useI18n()
+  const { t, locale, href } = useI18n()
   const meta = getSpecialMeta(locale, tool.id)
   const inputRef = useRef<HTMLInputElement>(null)
   const [files, setFiles] = useState<File[]>([])
   const [quality, setQuality] = useState(75)
+  const [sizeHints, setSizeHints] = useState<SizeSuggestion[]>([])
   const [extraFields, setExtraFields] = useState(() =>
     tool.engine === "video-to-gif"
       ? { ...defaultSpecialFields, trimEnd: "5" }
@@ -52,7 +57,6 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
   )
   const [status, setStatus] = useState<Status>("idle")
   const [error, setError] = useState<string | null>(null)
-  const [progress, setProgress] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [result, setResult] = useState<{
     url: string
@@ -113,7 +117,7 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
     setFiles([])
     setStatus("idle")
     setError(null)
-    setProgress(0)
+    setSizeHints([])
     clearResult()
     if (inputRef.current) inputRef.current.value = ""
   }
@@ -121,6 +125,7 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
   function addFiles(list: FileList | null) {
     if (!list || list.length === 0) return
     setError(null)
+    setSizeHints([])
     setStatus("idle")
     clearResult()
     const incoming = Array.from(list)
@@ -152,15 +157,9 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
       }
     }
 
-    const totalBytes = files.reduce((sum, f) => sum + f.size, 0)
-    const isLarge = totalBytes > 4 * 1024 * 1024
-    if (isLarge) {
-      setStatus("uploading")
-      setProgress(0)
-    } else {
-      setStatus("working")
-    }
+    setStatus("working")
     setError(null)
+    setSizeHints([])
 
     try {
       const extra = buildSpecialFields(tool.engine, extraFields)
@@ -174,21 +173,24 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
         endpoint: "/api/tools",
         id: tool.id,
         fields: Object.keys(fields).length > 0 ? fields : undefined,
-        onUploadProgress: (pct) => {
-          setProgress(pct)
-          if (pct >= 100) setStatus("working")
-        },
       })
 
       if (!res.ok) {
         let message = t.tool.operationFailed
+        let hints: SizeSuggestion[] = []
         try {
           const data = await res.json()
           if (data?.error) message = data.error
+          if (Array.isArray(data?.suggestions)) {
+            hints = data.suggestions.filter(
+              (s: SizeSuggestion) => s?.id && s?.href,
+            )
+          }
         } catch {
           /* keep default */
         }
         setError(message)
+        setSizeHints(hints)
         setStatus("error")
         return
       }
@@ -320,7 +322,9 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
           {tool.multiple ? t.tool.dropClickMulti : t.tool.dropClick}
         </span>
         <span className="text-xs text-muted-foreground">
-          {t.tool.supported}: {meta.acceptLabel} • {t.tool.maxSize}
+          {t.tool.supported}: {meta.acceptLabel} •{" "}
+          {t.tool.maxSizeHint?.replace("{limit}", MAX_UPLOAD_LABEL) ??
+            t.tool.maxSize}
         </span>
       </label>
 
@@ -407,7 +411,25 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
       {error && (
         <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
-          <span className="leading-relaxed">{error}</span>
+          <div className="min-w-0 space-y-2">
+            <p className="leading-relaxed">{error}</p>
+            {sizeHints.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {t.tool.tooLargeNext ?? "Spróbuj najpierw:"}{" "}
+                {sizeHints.map((s, i) => (
+                  <span key={s.id}>
+                    {i > 0 ? " · " : null}
+                    <Link
+                      href={href(s.href)}
+                      className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      {s.id}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -499,20 +521,6 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
         </div>
       ) : (
         <div className="space-y-3">
-          {status === "uploading" && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{t.tool.uploadingFiles}</span>
-                <span>{progress}%</span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-            </div>
-          )}
           {status === "working" && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -534,19 +542,10 @@ export function SpecialTool({ tool }: { tool: SpecialToolConfig }) {
           <button
             type="button"
             onClick={run}
-            disabled={
-              files.length === 0 ||
-              status === "working" ||
-              status === "uploading"
-            }
+            disabled={files.length === 0 || status === "working"}
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
-            {status === "uploading" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t.tool.uploading} {progress}%
-              </>
-            ) : status === "working" ? (
+            {status === "working" ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
                 {tool.engine === "remove-bg"

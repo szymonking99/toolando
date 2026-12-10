@@ -96,8 +96,8 @@ export const specialTools: SpecialToolConfig[] = [
     name: "Kompresor obrazów",
     description:
       "Zmniejsz rozmiar zdjęć JPG, PNG, WebP lub AVIF bez widocznej utraty jakości. Dostosuj poziom kompresji suwakiem. Możesz wrzucić wiele plików — wynik w ZIP.",
-    accept: ".jpg,.jpeg,.png,.webp,.avif,.tiff,.gif",
-    acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF (batch OK)",
+    accept: ".jpg,.jpeg,.png,.webp,.avif,.tiff,.gif,.heic,.heif",
+    acceptLabel: "JPG, PNG, WebP, AVIF, TIFF, GIF, HEIC (batch OK)",
     multiple: true,
     actionLabel: "Kompresuj obraz",
     hasQuality: true,
@@ -124,8 +124,8 @@ export const specialTools: SpecialToolConfig[] = [
     name: "Usuwanie tła ze zdjęcia",
     description:
       "Automatycznie wytnij tło ze zdjęcia jednym kliknięciem dzięki sztucznej inteligencji. Wynik zapisywany jest jako PNG z przezroczystością.",
-    accept: ".jpg,.jpeg,.png,.webp",
-    acceptLabel: "JPG, PNG, WebP",
+    accept: ".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.tiff",
+    acceptLabel: "JPG, PNG, WebP, HEIC, AVIF, TIFF",
     multiple: false,
     actionLabel: "Usuń tło",
     hasQuality: false,

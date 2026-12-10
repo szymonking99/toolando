@@ -74,7 +74,7 @@ export function SeoDiscoverSection() {
   if (!copy) return null
 
   return (
-    <section className="border-t border-white/10 px-4 py-16 md:py-20">
+    <section className="border-t border-border px-4 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -89,7 +89,7 @@ export function SeoDiscoverSection() {
             return (
               <article
                 key={item.id}
-                className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                className="flex flex-col rounded-2xl border border-border bg-card/70 p-5 shadow-sm"
               >
                 <span className="flex size-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
                   <Icon className="size-5" />

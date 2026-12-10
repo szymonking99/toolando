@@ -47,7 +47,7 @@ export function PopularNowSection() {
               <Link
                 key={hub.id}
                 href={href(hub.href)}
-                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition-colors hover:border-primary/40 hover:bg-white/[0.06]"
+                className="group flex items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/60"
               >
                 <span className="flex size-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
                   <Icon className="size-5" />

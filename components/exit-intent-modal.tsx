@@ -6,6 +6,7 @@ import { X, Search } from "lucide-react"
 import { useI18n } from "@/components/i18n-provider"
 
 const DISMISS_KEY = "toolando-exit-intent-dismissed"
+const MIN_DWELL_MS = 45_000
 
 export function ExitIntentModal() {
   const { t, href } = useI18n()
@@ -14,9 +15,20 @@ export function ExitIntentModal() {
   useEffect(() => {
     if (sessionStorage.getItem(DISMISS_KEY) === "1") return
 
+    const readyAt = Date.now() + MIN_DWELL_MS
+    let fired = false
+
     function onLeave(e: MouseEvent) {
-      if (e.clientY > 10) return
+      if (fired) return
+      if (Date.now() < readyAt) return
+      if (e.clientY > 8) return
+      // Ignore moves between elements inside the document.
+      const related = e.relatedTarget as Node | null
+      if (related && document.documentElement.contains(related)) return
+      fired = true
+      sessionStorage.setItem(DISMISS_KEY, "1")
       setOpen(true)
+      document.removeEventListener("mouseout", onLeave)
     }
 
     document.addEventListener("mouseout", onLeave)
@@ -32,15 +44,15 @@ export function ExitIntentModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-background p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-background p-6 shadow-2xl">
         <button
           type="button"
           onClick={dismiss}
-          className="float-right rounded-lg p-1.5 text-muted-foreground hover:bg-white/10"
+          className="float-right rounded-lg p-1.5 text-muted-foreground hover:bg-muted"
           aria-label={t.exitIntent.close}
         >
           <X className="size-4" />
@@ -61,7 +73,7 @@ export function ExitIntentModal() {
           <Link
             href={href("/kontakt?topic=tool-request")}
             onClick={dismiss}
-            className="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-foreground"
+            className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
           >
             {t.exitIntent.request}
           </Link>

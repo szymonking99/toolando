@@ -278,21 +278,21 @@ export function GlobalSearch({
             if (e.key === "Enter") e.preventDefault()
           }}
           placeholder={t.search.placeholder}
-          className={`w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 ${
+          className={`w-full rounded-xl border border-border bg-card/80 py-2.5 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-1 focus:ring-primary/30 ${
             compact ? "pr-3" : "pr-16"
           }`}
         />
         {!compact && (
-          <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline-flex">
+          <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline-flex">
             <Command className="size-3" aria-hidden="true" />
             K
           </span>
         )}
       </div>
       {showPanel && (results.length > 0 || displayAnswer || aiLoading) && (
-        <div className="absolute z-[70] mt-2 w-full overflow-hidden rounded-xl border border-white/10 bg-background/95 shadow-xl backdrop-blur-md">
+        <div className="absolute z-[70] mt-2 w-full overflow-hidden rounded-xl border border-border bg-background/95 shadow-xl backdrop-blur-md">
           {(displayAnswer || aiLoading) && (
-            <div className="flex items-start gap-2 border-b border-white/10 px-4 py-3 text-sm text-foreground/90">
+            <div className="flex items-start gap-2 border-b border-border px-4 py-3 text-sm text-foreground/90">
               {aiLoading && !displayAnswer ? (
                 <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-primary" />
               ) : activeAi?.answer && !intentAnswer ? (
@@ -342,7 +342,7 @@ export function GlobalSearch({
         results.length === 0 &&
         !displayAnswer &&
         !aiLoading && (
-          <p className="absolute z-[70] mt-2 w-full rounded-xl border border-white/10 bg-background/95 px-4 py-3 text-sm text-muted-foreground shadow-lg backdrop-blur-md">
+          <p className="absolute z-[70] mt-2 w-full rounded-xl border border-border bg-background/95 px-4 py-3 text-sm text-muted-foreground shadow-lg backdrop-blur-md">
             {t.search.noResults}
           </p>
         )}
